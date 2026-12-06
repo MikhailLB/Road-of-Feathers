@@ -1,0 +1,16 @@
+[package]
+name = "road_of_feathers_core"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+
+[lib]
+name = "road_of_feathers_core"
+crate-type = ["staticlib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,43 @@
+name: RoadOfFeathers
+options:
+  bundleIdPrefix: com.studio
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RoadOfFeathers:
+    type: application
+    platform: iOS
+    sources:
+      - path: RoadOfFeathers
+    preBuildScripts:
+      - name: Build Rust Core
+        script: '"${PROJECT_DIR}/scripts/build_rust.sh"'
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.studio.roadoffeathers
+        PRODUCT_NAME: Road of Feathers
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: RoadOfFeathers/Resources/Info.plist
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: RoadOfFeathers/Bridge/RoadOfFeathers-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(PROJECT_DIR)/rust_core/include
+        LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/rust_core/target/universal/$(PLATFORM_NAME)
+        OTHER_LDFLAGS: -lroad_of_feathers_core
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ENABLE_BITCODE: NO
+        DEAD_CODE_STRIPPING: YES
+        STRIP_INSTALLED_PRODUCT: YES
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: -Onone

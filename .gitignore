@@ -1,0 +1,5 @@
+build/
+rust_core/target/
+xcuserdata/
+*.xcuserstate
+.DS_Store

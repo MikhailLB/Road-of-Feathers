@@ -1,0 +1,470 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1FD2C731337AF0D093A170EF /* RoadOfFeathersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A2D1540D3A14D6D6CC12D27 /* RoadOfFeathersApp.swift */; };
+		253F0147FC7025792390DC93 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDDC134E2607C4F730A8953 /* Components.swift */; };
+		55062AB20CFAD89A5983E932 /* TextID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DE73AD8602727B89C5DB5D1 /* TextID.swift */; };
+		631675BA2A639437BC3BBF61 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4B4FEB0FFB44EEC5240BDE2A /* InfoPlist.strings */; };
+		8345D8D7D03ED799780B8D9E /* AlmanacSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3177BEE5C6F465F7E8B038F4 /* AlmanacSettingsViews.swift */; };
+		97024D91C7803D8B0728D211 /* IntroViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF27F556F435A0D2E181A24F /* IntroViews.swift */; };
+		A5AE4F80A9EF74AE8CC61092 /* CellarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD8AE83F637FE80C59552CE3 /* CellarView.swift */; };
+		B0F86B25364758DC9A6244A9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 62F1828037B1D1D87282F945 /* Assets.xcassets */; };
+		B53C90E6CF8BE2A12C99AF4A /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03CAA23F9A56564FC262F672 /* GameView.swift */; };
+		B5E254B533575A09FEAFAC9E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D5F6EE03654721666CAE323 /* Models.swift */; };
+		CC8C731CAA05A1C92EC1185E /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435DB5CF28AEB001E170B9BE /* Core.swift */; };
+		D5E95C7B271132BCA31A442D /* LevelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57B6C0EC5EB6C1291E52B0B4 /* LevelsView.swift */; };
+		DD2AAF89F493A845B520956F /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C94433FD377BCD63D23D2B1 /* Services.swift */; };
+		EB06E721BD3A3E6978A571B4 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D3B673D16E0DAF2F16F9EC2 /* AppState.swift */; };
+		FA6199C911D26FBFE4DAD75E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FA31C24B1459BB9873C9A175 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		03CAA23F9A56564FC262F672 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		03E308911CF84466600F515D /* RoadOfFeathers-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "RoadOfFeathers-Bridging-Header.h"; sourceTree = "<group>"; };
+		0A2D1540D3A14D6D6CC12D27 /* RoadOfFeathersApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadOfFeathersApp.swift; sourceTree = "<group>"; };
+		1C94433FD377BCD63D23D2B1 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		278DF64E27DC2C4759CFDE83 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3177BEE5C6F465F7E8B038F4 /* AlmanacSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlmanacSettingsViews.swift; sourceTree = "<group>"; };
+		3C7DB49944B5209A979DAEC5 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3D5F6EE03654721666CAE323 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		435DB5CF28AEB001E170B9BE /* Core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core.swift; sourceTree = "<group>"; };
+		4BDDC134E2607C4F730A8953 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		57B6C0EC5EB6C1291E52B0B4 /* LevelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelsView.swift; sourceTree = "<group>"; };
+		62F1828037B1D1D87282F945 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		76367CD45E19381B1BF0E238 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8DE73AD8602727B89C5DB5D1 /* TextID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextID.swift; sourceTree = "<group>"; };
+		9A20208BB93BFAA4FB85F996 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9D3B673D16E0DAF2F16F9EC2 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A9652A5D5D4532717828D24E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AF27F556F435A0D2E181A24F /* IntroViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroViews.swift; sourceTree = "<group>"; };
+		BD8AE83F637FE80C59552CE3 /* CellarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellarView.swift; sourceTree = "<group>"; };
+		C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RoadOfFeathers.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA31C24B1459BB9873C9A175 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1DB2902386D0EB144FA9E7F6 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				435DB5CF28AEB001E170B9BE /* Core.swift */,
+				3D5F6EE03654721666CAE323 /* Models.swift */,
+				03E308911CF84466600F515D /* RoadOfFeathers-Bridging-Header.h */,
+				8DE73AD8602727B89C5DB5D1 /* TextID.swift */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		1DFB7520B838A56F44E228C9 /* RoadOfFeathers */ = {
+			isa = PBXGroup;
+			children = (
+				BD87DB94AC476C0729D4AB5D /* App */,
+				1DB2902386D0EB144FA9E7F6 /* Bridge */,
+				27AAFBEEBB5C4AE801B513AA /* Components */,
+				29DBDAA48DC6E48D1E5ED56B /* Resources */,
+				43FF4F7EEB6C405F618B593C /* Views */,
+			);
+			path = RoadOfFeathers;
+			sourceTree = "<group>";
+		};
+		27AAFBEEBB5C4AE801B513AA /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4BDDC134E2607C4F730A8953 /* Components.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		29DBDAA48DC6E48D1E5ED56B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				62F1828037B1D1D87282F945 /* Assets.xcassets */,
+				9A20208BB93BFAA4FB85F996 /* Info.plist */,
+				FA31C24B1459BB9873C9A175 /* PrivacyInfo.xcprivacy */,
+				4B4FEB0FFB44EEC5240BDE2A /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4357291D91EE9847C8CE1228 = {
+			isa = PBXGroup;
+			children = (
+				1DFB7520B838A56F44E228C9 /* RoadOfFeathers */,
+				D0BA520C5A8A5B0EF84A16C2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		43FF4F7EEB6C405F618B593C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3177BEE5C6F465F7E8B038F4 /* AlmanacSettingsViews.swift */,
+				BD8AE83F637FE80C59552CE3 /* CellarView.swift */,
+				03CAA23F9A56564FC262F672 /* GameView.swift */,
+				AF27F556F435A0D2E181A24F /* IntroViews.swift */,
+				57B6C0EC5EB6C1291E52B0B4 /* LevelsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BD87DB94AC476C0729D4AB5D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9D3B673D16E0DAF2F16F9EC2 /* AppState.swift */,
+				0A2D1540D3A14D6D6CC12D27 /* RoadOfFeathersApp.swift */,
+				1C94433FD377BCD63D23D2B1 /* Services.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D0BA520C5A8A5B0EF84A16C2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EFC318776F70B77B2BB5CA4C /* RoadOfFeathers */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A743633744480EE0CDD8FD43 /* Build configuration list for PBXNativeTarget "RoadOfFeathers" */;
+			buildPhases = (
+				15845294CC21BB721D282C94 /* Build Rust Core */,
+				4616B9E6E94AD8CDEC5AAA50 /* Sources */,
+				F5FC02F2C4E53E37CA9ECFAF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RoadOfFeathers;
+			packageProductDependencies = (
+			);
+			productName = RoadOfFeathers;
+			productReference = C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7EF57FB7B35AA8426B4710AB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					EFC318776F70B77B2BB5CA4C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5B8A11BBA84CC6363CF77581 /* Build configuration list for PBXProject "RoadOfFeathers" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				es,
+				fr,
+				pt,
+			);
+			mainGroup = 4357291D91EE9847C8CE1228;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D0BA520C5A8A5B0EF84A16C2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EFC318776F70B77B2BB5CA4C /* RoadOfFeathers */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F5FC02F2C4E53E37CA9ECFAF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0F86B25364758DC9A6244A9 /* Assets.xcassets in Resources */,
+				631675BA2A639437BC3BBF61 /* InfoPlist.strings in Resources */,
+				FA6199C911D26FBFE4DAD75E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		15845294CC21BB721D282C94 /* Build Rust Core */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust Core";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PROJECT_DIR}/scripts/build_rust.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4616B9E6E94AD8CDEC5AAA50 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8345D8D7D03ED799780B8D9E /* AlmanacSettingsViews.swift in Sources */,
+				EB06E721BD3A3E6978A571B4 /* AppState.swift in Sources */,
+				A5AE4F80A9EF74AE8CC61092 /* CellarView.swift in Sources */,
+				253F0147FC7025792390DC93 /* Components.swift in Sources */,
+				CC8C731CAA05A1C92EC1185E /* Core.swift in Sources */,
+				B53C90E6CF8BE2A12C99AF4A /* GameView.swift in Sources */,
+				97024D91C7803D8B0728D211 /* IntroViews.swift in Sources */,
+				D5E95C7B271132BCA31A442D /* LevelsView.swift in Sources */,
+				B5E254B533575A09FEAFAC9E /* Models.swift in Sources */,
+				1FD2C731337AF0D093A170EF /* RoadOfFeathersApp.swift in Sources */,
+				DD2AAF89F493A845B520956F /* Services.swift in Sources */,
+				55062AB20CFAD89A5983E932 /* TextID.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		4B4FEB0FFB44EEC5240BDE2A /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				278DF64E27DC2C4759CFDE83 /* en */,
+				3C7DB49944B5209A979DAEC5 /* es */,
+				A9652A5D5D4532717828D24E /* fr */,
+				76367CD45E19381B1BF0E238 /* pt */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0BC37DB8A49192D425EDC0CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/include";
+				INFOPLIST_FILE = RoadOfFeathers/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/target/universal/$(PLATFORM_NAME)";
+				OTHER_LDFLAGS = "-lroad_of_feathers_core";
+				PRODUCT_BUNDLE_IDENTIFIER = com.studio.roadoffeathers;
+				PRODUCT_NAME = "Road of Feathers";
+				SDKROOT = iphoneos;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "RoadOfFeathers/Bridge/RoadOfFeathers-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		85A7D87A064125B631E9F03C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/include";
+				INFOPLIST_FILE = RoadOfFeathers/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/target/universal/$(PLATFORM_NAME)";
+				OTHER_LDFLAGS = "-lroad_of_feathers_core";
+				PRODUCT_BUNDLE_IDENTIFIER = com.studio.roadoffeathers;
+				PRODUCT_NAME = "Road of Feathers";
+				SDKROOT = iphoneos;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "RoadOfFeathers/Bridge/RoadOfFeathers-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B147DD0582DF6FA18F000279 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E891231797AD9624570386D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5B8A11BBA84CC6363CF77581 /* Build configuration list for PBXProject "RoadOfFeathers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B147DD0582DF6FA18F000279 /* Debug */,
+				E891231797AD9624570386D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A743633744480EE0CDD8FD43 /* Build configuration list for PBXNativeTarget "RoadOfFeathers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0BC37DB8A49192D425EDC0CD /* Debug */,
+				85A7D87A064125B631E9F03C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7EF57FB7B35AA8426B4710AB /* Project object */;
+}
