@@ -3,9 +3,9 @@ include!(concat!(env!("OUT_DIR"), "/obfuscated_strings.rs"));
 const MASTER_SEED: u64 = 0x9E37_79B9_7F4A_7C15;
 
 pub const GRID_SIZE: usize = 5;
-pub const TOTAL_LEVELS: usize = 24;
-pub const CHAPTER_COUNT: usize = 4;
-pub const LEVELS_PER_CHAPTER: usize = 6;
+pub const TOTAL_LEVELS: usize = 60;
+pub const CHAPTER_COUNT: usize = 6;
+pub const LEVELS_PER_CHAPTER: usize = 10;
 pub const MIN_LEGAL_AGE: u32 = 18;
 pub const CURRENT_MIN_BIRTH_YEAR: u32 = 1920;
 pub const BASE_LEVEL_SCORE: u32 = 1000;

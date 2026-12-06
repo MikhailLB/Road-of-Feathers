@@ -6,7 +6,9 @@ struct LevelsView: View {
     var body: some View {
         GeometryReader { geo in
             let s = Layout.scale(geo.size)
-            let columns = Layout.isWide(geo.size) || geo.size.width > 600 ? 6 : 3
+            let columns = 5
+            let content = min(geo.size.width, 900 * s) - 60 * s
+            let button = min(74 * s, content / CGFloat(columns) - 10 * s)
             ZStack {
                 ScreenBackground(portrait: "levels_background")
                 VStack(spacing: 8 * s) {
@@ -19,8 +21,9 @@ struct LevelsView: View {
                         ScrollView(showsIndicators: false) {
                             VStack(spacing: 18 * s) {
                                 ForEach(Array(o.chapters.enumerated()), id: \.offset) { _, chapter in
-                                    chapterSection(chapter, levels: o.levels, columns: columns, s: s)
+                                    chapterSection(chapter, levels: o.levels, columns: columns, button: button, s: s)
                                 }
+                                UpdatesNotice(scale: s)
                             }
                             .padding(.horizontal, 16 * s)
                             .padding(.bottom, 24 * s)
@@ -33,7 +36,7 @@ struct LevelsView: View {
         }
     }
 
-    private func chapterSection(_ c: ChapterInfo, levels: [LevelInfo], columns: Int, s: CGFloat) -> some View {
+    private func chapterSection(_ c: ChapterInfo, levels: [LevelInfo], columns: Int, button: CGFloat, s: CGFloat) -> some View {
         WoodPanel(padding: 14 * s) {
             VStack(spacing: 10 * s) {
                 Text(c.name).gameFont(19 * s).multilineTextAlignment(.center)
@@ -43,7 +46,7 @@ struct LevelsView: View {
                     .multilineTextAlignment(.center)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10 * s), count: columns), spacing: 12 * s) {
                     ForEach(levels[c.first..<(c.first + c.count)]) { level in
-                        levelButton(level, s: s)
+                        levelButton(level, size: button, s: s)
                     }
                 }
             }
@@ -51,7 +54,7 @@ struct LevelsView: View {
         .opacity(c.unlocked ? 1 : 0.75)
     }
 
-    private func levelButton(_ level: LevelInfo, s: CGFloat) -> some View {
+    private func levelButton(_ level: LevelInfo, size: CGFloat, s: CGFloat) -> some View {
         Button {
             if level.unlocked {
                 Feedback.tap(app)
@@ -65,19 +68,41 @@ struct LevelsView: View {
                 ZStack {
                     Image("level_button").resizable().scaledToFit()
                     if level.unlocked {
-                        Text("\(level.index + 1)").gameFont(28 * s)
+                        Text("\(level.index + 1)").gameFont(size * 0.38)
                     } else {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 26 * s, weight: .black))
+                            .font(.system(size: size * 0.34, weight: .black))
                             .foregroundColor(.cream.opacity(0.85))
                     }
                 }
-                .frame(width: 74 * s, height: 74 * s)
+                .frame(width: size, height: size)
                 .saturation(level.unlocked ? 1 : 0.2)
-                StarRow(stars: level.stars, size: 13 * s)
+                StarRow(stars: level.stars, size: size * 0.17)
             }
         }
         .buttonStyle(PressStyle())
+    }
+}
+
+struct UpdatesNotice: View {
+    @EnvironmentObject var app: AppState
+    let scale: CGFloat
+
+    var body: some View {
+        HStack(spacing: 10 * scale) {
+            Image(systemName: "hammer.fill")
+                .font(.system(size: 16 * scale, weight: .bold))
+                .foregroundColor(.gold)
+            Text(app.t(TX.updatesNotice))
+                .font(.system(size: 13 * scale, weight: .semibold, design: .rounded))
+                .foregroundColor(.cream)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 14 * scale)
+        .padding(.vertical, 10 * scale)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.bark.opacity(0.78)))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gold.opacity(0.6), lineWidth: 1.5))
     }
 }
 

@@ -166,8 +166,12 @@ struct MenuView: View {
                         header(s: s, width: min(geo.size.width * 0.78, 400 * s))
                         Spacer(minLength: 10 * s)
                         buttons(width: buttonWidth, s: s)
-                        Spacer(minLength: 16 * s)
+                        Spacer(minLength: 12 * s)
                     }
+                    UpdatesNotice(scale: s * 0.9)
+                        .frame(maxWidth: 520 * s)
+                        .padding(.horizontal, 16 * s)
+                        .padding(.bottom, 6 * s)
                 }
             }
         }

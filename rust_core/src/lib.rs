@@ -86,6 +86,11 @@ fn level_seed(index: usize) -> u64 {
     LEVEL_SEED_BASE + index as u64 * LEVEL_SEED_STEP
 }
 
+/// Chapter name text id; the description is the next id.
+fn chapter_name_id(chapter: u32) -> u32 {
+    if chapter < 4 { 70 + chapter * 2 } else { 400 + (chapter - 4) * 2 }
+}
+
 fn hint_budget(chapter: u8) -> u8 {
     if chapter < 2 { HINTS_EARLY } else { HINTS_LATE }
 }
@@ -338,7 +343,7 @@ impl Core {
             s.index == DAILY_INDEX,
             esc(&title),
             lvl.chapter,
-            esc(&t(self, 70 + lvl.chapter as u32 * 2)),
+            esc(&t(self, chapter_name_id(lvl.chapter as u32))),
             arr(lvl.tiles.iter()),
             arr(lvl.feather_order.iter()),
             arr(s.path.iter()),
@@ -374,8 +379,8 @@ impl Core {
             let first = c as usize * LEVELS_PER_CHAPTER;
             format!(
                 "{{\"name\":{},\"desc\":{},\"first\":{},\"count\":{},\"unlocked\":{}}}",
-                esc(&t(self, 70 + c * 2)),
-                esc(&t(self, 71 + c * 2)),
+                esc(&t(self, chapter_name_id(c))),
+                esc(&t(self, chapter_name_id(c) + 1)),
                 first,
                 LEVELS_PER_CHAPTER,
                 p.is_unlocked(first)

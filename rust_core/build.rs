@@ -1025,6 +1025,13 @@ fn localized_entries() -> Vec<LocEntry> {
         LocEntry { id: 334, en: "Total Stars", es: "Estrellas Totales", fr: "Étoiles Totales", pt: "Estrelas Totais" },
         LocEntry { id: 335, en: "Turn limit", es: "Límite de giros", fr: "Limite de virages", pt: "Limite de curvas" },
         LocEntry { id: 336, en: "none", es: "ninguno", fr: "aucune", pt: "nenhum" },
+        LocEntry { id: 337, en: "Road of Feathers is actively developed — new chapters and levels arrive in updates.", es: "Road of Feathers está en desarrollo activo: nuevos capítulos y niveles llegan con las actualizaciones.", fr: "Road of Feathers évolue en permanence — de nouveaux chapitres et niveaux arrivent avec les mises à jour.", pt: "Road of Feathers está em desenvolvimento ativo — novos capítulos e níveis chegam nas atualizações." },
+
+        // Chapters V..VI (400..)
+        LocEntry { id: 400, en: "Chapter V: Rum Runner's Fog", es: "Capítulo V: Niebla del Contrabandista", fr: "Chapitre V : Brume du Contrebandier", pt: "Capítulo V: Névoa do Contrabandista" },
+        LocEntry { id: 401, en: "Four ordered feathers and not a single spare step: every tile must earn its place.", es: "Cuatro plumas en orden y ni un paso de sobra: cada casilla cuenta.", fr: "Quatre plumes ordonnées et aucun pas de trop : chaque case compte.", pt: "Quatro penas em ordem e nenhum passo sobrando: cada casa conta." },
+        LocEntry { id: 402, en: "Chapter VI: Legend of the Old Still", es: "Capítulo VI: Leyenda del Viejo Alambique", fr: "Chapitre VI : Légende du Vieil Alambic", pt: "Capítulo VI: Lenda do Velho Alambique" },
+        LocEntry { id: 403, en: "One true route per board: exact turn limits, no spare steps, no second chances.", es: "Una única ruta por tablero: giros exactos, sin pasos extra ni segundas oportunidades.", fr: "Une seule vraie route par plateau : virages comptés, aucun pas en trop, aucune seconde chance.", pt: "Uma única rota por tabuleiro: curvas exatas, sem passos extras e sem segundas chances." },
     ]
 }
 

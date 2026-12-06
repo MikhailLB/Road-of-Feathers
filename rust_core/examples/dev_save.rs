@@ -6,7 +6,7 @@ fn main() {
     let cleared: usize = args.get(1).and_then(|a| a.parse().ok()).unwrap_or(0);
     let lang: u8 = args.get(2).and_then(|a| a.parse().ok()).unwrap_or(0);
     let mut p = Progress::fresh();
-    for i in 0..cleared.min(24) {
+    for i in 0..cleared.min(road_of_feathers_core::vault::TOTAL_LEVELS) {
         p.stars[i] = 3 - (i % 2) as u8;
         p.best[i] = 2500;
     }

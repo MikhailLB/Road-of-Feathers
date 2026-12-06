@@ -120,4 +120,5 @@ enum TX {
     static let totalStars: UInt32 = 334
     static let turnLimit: UInt32 = 335
     static let none: UInt32 = 336
+    static let updatesNotice: UInt32 = 337
 }

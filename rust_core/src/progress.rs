@@ -1,12 +1,12 @@
 use crate::vault::{get_hmac_pepper, mix64, MaskedU32, MaskedU64, TOTAL_LEVELS};
 
 pub const CELLAR_SIZE: usize = 12;
-pub const CELLAR_STARS: [u32; CELLAR_SIZE] = [0, 4, 8, 12, 18, 24, 30, 36, 44, 52, 60, 68];
+pub const CELLAR_STARS: [u32; CELLAR_SIZE] = [0, 8, 18, 30, 45, 60, 78, 96, 115, 135, 155, 172];
 pub const TRAIL_COLORS: [&str; 6] = ["FFD54A", "E8892B", "C8693A", "D2352B", "DDE7F0", "4CC38A"];
-pub const RANK_STARS: [u32; 6] = [0, 10, 22, 36, 50, 64];
-pub const DAILY_UNLOCK_CLEARED: u32 = 3;
+pub const RANK_STARS: [u32; 6] = [0, 20, 45, 80, 120, 165];
+pub const DAILY_UNLOCK_CLEARED: u32 = 5;
 
-const SAVE_TAG: &str = "R2";
+const SAVE_TAG: &str = "R3";
 
 pub struct Progress {
     pub stars: [u8; TOTAL_LEVELS],

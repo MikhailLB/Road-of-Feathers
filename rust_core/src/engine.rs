@@ -1,4 +1,4 @@
-use crate::vault::{mix64, GRID_SIZE};
+use crate::vault::{mix64, GRID_SIZE, LEVELS_PER_CHAPTER};
 
 pub const CELLS: usize = GRID_SIZE * GRID_SIZE;
 
@@ -25,6 +25,7 @@ pub const R_NOT_ADJACENT: u32 = 328;
 pub const R_TIMING: u32 = 312;
 
 const SOLVER_NODE_BUDGET: u64 = 4_000_000;
+const GEN_ATTEMPTS: u64 = 4000;
 
 #[derive(Clone, Debug)]
 pub struct Level {
@@ -328,66 +329,93 @@ pub struct GenParams {
 }
 
 pub fn params_for_level(index: usize) -> GenParams {
-    let chapter = (index / 6) as u8;
-    let step = (index % 6) as u8;
+    let chapter = (index / LEVELS_PER_CHAPTER) as u8;
+    let step = (index % LEVELS_PER_CHAPTER) as u8;
+    let at = |n: u8| (step >= n) as u8;
     match chapter {
         0 => GenParams {
             chapter,
-            stones: 4 + step / 2,
+            stones: 4 + step / 4,
             thorns: 0,
             flowers: 0,
             logs: 0,
-            feathers: 2 + (step >= 2) as u8,
+            feathers: 3,
             ordered: false,
             turn_cap: false,
-            slack: 3 - (step / 2).min(2),
-            min_par: 6 + step / 2 + step / 3,
-            max_solutions: 60 - step as u32 * 9,
+            slack: 2 - at(5),
+            min_par: 9 + step / 2,
+            max_solutions: 16 - step as u32,
         },
         1 => GenParams {
             chapter,
-            stones: 4 + step / 3,
-            thorns: 2 + (step >= 3) as u8,
-            flowers: 1 + (step >= 4) as u8,
+            stones: 4 + step / 4,
+            thorns: 2 + at(5),
+            flowers: 1 + at(6),
             logs: 0,
             feathers: 3,
             ordered: false,
             turn_cap: false,
-            slack: 2 - (step >= 3) as u8,
-            min_par: 8 + step / 2,
-            max_solutions: 24 - step as u32 * 3,
+            slack: 1,
+            min_par: 10 + step / 2,
+            max_solutions: 10 - step as u32 / 2,
         },
         2 => GenParams {
             chapter,
-            stones: 3 + step / 3,
-            thorns: 1 + (step >= 3) as u8,
+            stones: 3 + step / 4,
+            thorns: 1 + at(4),
             flowers: 1,
-            logs: 2 + (step >= 2) as u8,
+            logs: 2 + at(3),
             feathers: 3,
             ordered: true,
             turn_cap: false,
-            slack: 1 - (step >= 4) as u8,
-            min_par: 9 + step / 2,
-            max_solutions: 12 - step as u32,
+            slack: 1 - at(5),
+            min_par: 11 + step / 2,
+            max_solutions: 8 - step as u32 / 2,
         },
-        _ => GenParams {
-            chapter: 3,
-            stones: 3 + step / 3,
+        3 => GenParams {
+            chapter,
+            stones: 3 + step / 5,
             thorns: 2,
-            flowers: 1 + (step >= 3) as u8,
-            logs: 2 + (step >= 3) as u8,
-            feathers: 3 + (step >= 4) as u8,
+            flowers: 1 + at(5),
+            logs: 2 + at(4),
+            feathers: 3 + at(6),
             ordered: true,
             turn_cap: true,
-            slack: 1 - (step >= 2) as u8,
-            min_par: 10 + step / 2,
-            max_solutions: 6 - (step as u32 / 2),
+            slack: 1 - at(3),
+            min_par: 12 + step / 2,
+            max_solutions: 4 - step as u32 / 4,
+        },
+        4 => GenParams {
+            chapter,
+            stones: 3,
+            thorns: 2,
+            flowers: 2,
+            logs: 2 + at(5),
+            feathers: 4,
+            ordered: true,
+            turn_cap: true,
+            slack: 0,
+            min_par: 14 + step / 4,
+            max_solutions: 2,
+        },
+        _ => GenParams {
+            chapter: 5,
+            stones: 2 + at(5),
+            thorns: 2 + at(4),
+            flowers: 2,
+            logs: 3,
+            feathers: 4 + at(8),
+            ordered: true,
+            turn_cap: true,
+            slack: 0,
+            min_par: 15 + step / 4,
+            max_solutions: 1,
         },
     }
 }
 
 pub fn daily_params(day: u64) -> GenParams {
-    let mut p = params_for_level(18 + (mix64(day) % 6) as usize);
+    let mut p = params_for_level(3 * LEVELS_PER_CHAPTER + (mix64(day) % LEVELS_PER_CHAPTER as u64) as usize);
     p.min_par = p.min_par.saturating_sub(1);
     p
 }
@@ -400,7 +428,7 @@ struct Candidate {
 /// Deterministic level generation: same seed and params always produce the same board.
 pub fn generate(seed: u64, p: GenParams) -> Level {
     let mut fallback: Option<Candidate> = None;
-    for attempt in 0..600u64 {
+    for attempt in 0..GEN_ATTEMPTS {
         let mut rng = Rng(mix64(seed ^ attempt.wrapping_mul(0xA24B_AED4_963E_E407)));
         let mut tiles = [T_EMPTY; CELLS];
         let mut order = [0u8; CELLS];
@@ -508,16 +536,18 @@ mod tests {
 
     #[test]
     fn all_campaign_levels_are_solvable_and_hard() {
-        for i in 0..24 {
+        for i in 0..crate::vault::TOTAL_LEVELS {
             let p = params_for_level(i);
             let t = std::time::Instant::now();
             let lvl = generate(0xF00D_0000 + i as u64 * 7919, p);
             let sol = solve_from(&lvl, &[lvl.start]).expect("unsolvable");
             assert!(replay(&lvl, &sol).unwrap().finished);
             let n = count_solutions(&lvl, 999);
+            let on_target = lvl.par >= p.min_par && n <= p.max_solutions;
             println!(
-                "level {:2}: par {:2} limit {:2} turns {} solutions {:3} ({:?})",
-                i + 1, lvl.par, lvl.step_limit, lvl.turn_limit, n, t.elapsed()
+                "level {:2}: par {:2}/{:2} limit {:2} turns {:2} solutions {:3}/{:2} {} ({:?})",
+                i + 1, lvl.par, p.min_par, lvl.step_limit, lvl.turn_limit, n, p.max_solutions,
+                if on_target { "ok" } else { "FALLBACK" }, t.elapsed()
             );
         }
     }

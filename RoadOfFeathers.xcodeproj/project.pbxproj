@@ -44,8 +44,8 @@
 		A9652A5D5D4532717828D24E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AF27F556F435A0D2E181A24F /* IntroViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroViews.swift; sourceTree = "<group>"; };
 		BD8AE83F637FE80C59552CE3 /* CellarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellarView.swift; sourceTree = "<group>"; };
-		C5F8587FD33BFE56DA3CE1A9 /* Road of Feathers.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Road of Feathers.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		FA31C24B1459BB9873C9A175 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RoadOfFeathers.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA31C24B1459BB9873C9A175 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -124,7 +124,7 @@
 		D0BA520C5A8A5B0EF84A16C2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C5F8587FD33BFE56DA3CE1A9 /* Road of Feathers.app */,
+				C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -148,7 +148,7 @@
 			packageProductDependencies = (
 			);
 			productName = RoadOfFeathers;
-			productReference = C5F8587FD33BFE56DA3CE1A9 /* Road of Feathers.app */;
+			productReference = C5F8587FD33BFE56DA3CE1A9 /* RoadOfFeathers.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -161,6 +161,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					EFC318776F70B77B2BB5CA4C = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -267,7 +268,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = S4GMMC5KDW;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/include";
@@ -297,7 +298,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = S4GMMC5KDW;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/rust_core/include";
