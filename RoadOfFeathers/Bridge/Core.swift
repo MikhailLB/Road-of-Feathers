@@ -5,7 +5,7 @@ enum Core {
     private static let saveKey = "rof.vault"
 
     enum Setting: UInt32 {
-        case language = 1, sound, haptics, reminders, notificationPromptShown, equipped
+        case language = 1, sound, haptics, equipped
     }
 
     enum Link: UInt32 {
@@ -13,7 +13,7 @@ enum Core {
     }
 
     enum Constant: UInt32 {
-        case gridSize = 1, totalLevels, minBirthYear, minAge, reminderHour, levelsPerChapter, chapterCount
+        case gridSize = 1, totalLevels, minBirthYear, minAge, levelsPerChapter, chapterCount
     }
 
     static let dailyIndex = -1

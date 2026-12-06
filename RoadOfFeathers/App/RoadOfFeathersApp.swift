@@ -40,7 +40,6 @@ struct RootView: View {
         case .loading: LoadingView()
         case .ageGate: AgeGateView()
         case .denied: AgeDeniedView()
-        case .notifications: NotificationPromptView()
         case .menu: MenuView()
         case .levels: LevelsView()
         case .game: GameView()

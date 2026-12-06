@@ -29,11 +29,6 @@ enum TX {
     static let ageDeniedBody: UInt32 = 25
     static let birthYear: UInt32 = 26
 
-    static let notifTitle: UInt32 = 30
-    static let notifBody: UInt32 = 31
-    static let notifAllow: UInt32 = 32
-    static let notifLater: UInt32 = 33
-
     static let level: UInt32 = 40
     static let steps: UInt32 = 41
     static let shields: UInt32 = 42
@@ -91,7 +86,6 @@ enum TX {
     static let language: UInt32 = 120
     static let sound: UInt32 = 121
     static let haptics: UInt32 = 122
-    static let reminders: UInt32 = 123
     static let privacy: UInt32 = 124
     static let support: UInt32 = 125
     static let rate: UInt32 = 126

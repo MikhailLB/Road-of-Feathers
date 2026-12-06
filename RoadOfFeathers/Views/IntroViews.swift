@@ -134,57 +134,6 @@ struct AgeDeniedView: View {
     }
 }
 
-struct NotificationPromptView: View {
-    @EnvironmentObject var app: AppState
-
-    var body: some View {
-        GeometryReader { geo in
-            let s = Layout.scale(geo.size)
-            ZStack {
-                ScreenBackground(portrait: "loading_vertical", landscape: "loading_horizontal")
-                Color.black.opacity(0.25).ignoresSafeArea()
-                VStack(spacing: 18 * s) {
-                    Spacer()
-                    Image("chicken_asset")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 120 * s)
-                    WoodPanel(padding: 22 * s) {
-                        VStack(spacing: 12 * s) {
-                            Image(systemName: "bell.badge.fill")
-                                .font(.system(size: 40 * s))
-                                .foregroundColor(.gold)
-                                .shadow(color: .bark, radius: 0, x: 0, y: 2)
-                            Text(app.t(TX.notifTitle))
-                                .gameFont(22 * s)
-                                .multilineTextAlignment(.center)
-                            Text(app.t(TX.notifBody))
-                                .font(.system(size: 15 * s, weight: .semibold, design: .rounded))
-                                .foregroundColor(.cream)
-                                .multilineTextAlignment(.center)
-                        }
-                    }
-                    .frame(maxWidth: 520 * s)
-                    WoodButton(title: app.t(TX.notifAllow), icon: "bell.fill", width: min(320 * s, geo.size.width * 0.86)) {
-                        Core.set(.notificationPromptShown, 1)
-                        app.setReminders(true)
-                        app.go(.menu)
-                    }
-                    Button {
-                        Core.set(.notificationPromptShown, 1)
-                        app.go(.menu)
-                    } label: {
-                        Text(app.t(TX.notifLater)).gameFont(16 * s)
-                    }
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .frame(maxWidth: .infinity)
-            }
-        }
-    }
-}
-
 struct MenuView: View {
     @EnvironmentObject var app: AppState
 

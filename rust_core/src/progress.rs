@@ -6,7 +6,7 @@ pub const TRAIL_COLORS: [&str; 6] = ["FFD54A", "E8892B", "C8693A", "D2352B", "DD
 pub const RANK_STARS: [u32; 6] = [0, 10, 22, 36, 50, 64];
 pub const DAILY_UNLOCK_CLEARED: u32 = 3;
 
-const SAVE_TAG: &str = "R1";
+const SAVE_TAG: &str = "R2";
 
 pub struct Progress {
     pub stars: [u8; TOTAL_LEVELS],
@@ -20,9 +20,7 @@ pub struct Progress {
     pub lang: u8,
     pub sound: bool,
     pub haptics: bool,
-    pub reminders: bool,
     pub birth_year: u32,
-    pub notif_prompted: bool,
     table_check: u64,
 }
 
@@ -40,9 +38,7 @@ impl Progress {
             lang: 0,
             sound: true,
             haptics: true,
-            reminders: false,
             birth_year: 0,
-            notif_prompted: false,
             table_check: 0,
         };
         p.reseal();
@@ -97,7 +93,7 @@ impl Progress {
         let stars: String = self.stars.iter().map(|s| char::from(b'0' + s)).collect();
         let best: Vec<String> = self.best.iter().map(|b| b.to_string()).collect();
         format!(
-            "{};{};{};{};{};{};{};{};{};{};{};{};{};{}",
+            "{};{};{};{};{};{};{};{};{};{};{};{}",
             stars,
             best.join(","),
             self.total_score.get(),
@@ -109,9 +105,7 @@ impl Progress {
             self.lang,
             self.sound as u8,
             self.haptics as u8,
-            self.reminders as u8,
-            self.birth_year,
-            self.notif_prompted as u8
+            self.birth_year
         )
     }
 
@@ -122,6 +116,11 @@ impl Progress {
         let cipher = keystream_xor(plain.as_bytes(), &pepper, nonce);
         let sig = sign(&cipher, &pepper, nonce);
         format!("{SAVE_TAG}.{nonce:016x}.{}.{sig:016x}", to_hex(&cipher))
+    }
+
+    /// Saves written by an older format are not tampering; they are simply discarded.
+    pub fn is_current_format(blob: &str) -> bool {
+        blob.trim().starts_with(&format!("{SAVE_TAG}."))
     }
 
     /// Returns None when the blob is malformed or its signature does not match.
@@ -139,7 +138,7 @@ impl Progress {
         }
         let plain = String::from_utf8(keystream_xor(&cipher, &pepper, nonce)).ok()?;
         let f: Vec<&str> = plain.split(';').collect();
-        if f.len() != 14 || f[0].len() != TOTAL_LEVELS {
+        if f.len() != 12 || f[0].len() != TOTAL_LEVELS {
             return None;
         }
         let mut p = Self::fresh();
@@ -166,9 +165,7 @@ impl Progress {
         p.lang = f[8].parse::<u8>().ok()?.min(3);
         p.sound = f[9] == "1";
         p.haptics = f[10] == "1";
-        p.reminders = f[11] == "1";
-        p.birth_year = f[12].parse().ok()?;
-        p.notif_prompted = f[13] == "1";
+        p.birth_year = f[11].parse().ok()?;
         for i in 1..TOTAL_LEVELS {
             if p.stars[i] > 0 && p.stars[i - 1] == 0 {
                 return None;

@@ -14,7 +14,6 @@ fn main() {
     p.feathers.set(cleared as u32 * 3);
     p.lang = lang;
     p.birth_year = 1990;
-    p.notif_prompted = true;
     p.reseal();
     println!("{}", p.export());
 }

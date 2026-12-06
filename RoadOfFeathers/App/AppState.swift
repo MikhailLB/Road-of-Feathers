@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Screen: Equatable {
-    case loading, ageGate, denied, notifications, menu, levels, game, daily, cellar, almanac, settings
+    case loading, ageGate, denied, menu, levels, game, daily, cellar, almanac, settings
 }
 
 final class AppState: ObservableObject {
@@ -10,7 +10,6 @@ final class AppState: ObservableObject {
     @Published private(set) var overview: Overview?
     @Published var soundOn = true
     @Published var hapticsOn = true
-    @Published var remindersOn = false
     @Published var toast: String?
 
     private(set) var gameIndex = 0
@@ -35,7 +34,6 @@ final class AppState: ObservableObject {
         language = Core.get(.language)
         soundOn = Core.get(.sound) == 1
         hapticsOn = Core.get(.haptics) == 1
-        remindersOn = Core.get(.reminders) == 1
     }
 
     func go(_ target: Screen) {
@@ -58,13 +56,7 @@ final class AppState: ObservableObject {
             return
         }
         #endif
-        if !Core.ageVerified {
-            go(.ageGate)
-        } else if Core.get(.notificationPromptShown) == 0 {
-            go(.notifications)
-        } else {
-            go(.menu)
-        }
+        go(Core.ageVerified ? .menu : .ageGate)
     }
 
     func startLevel(_ index: Int) {
@@ -85,7 +77,6 @@ final class AppState: ObservableObject {
         Core.set(.language, lang)
         syncSettings()
         refresh()
-        if remindersOn { Reminders.schedule() }
     }
 
     func toggleSound() {
@@ -98,20 +89,6 @@ final class AppState: ObservableObject {
         Core.set(.haptics, hapticsOn ? 0 : 1)
         syncSettings()
         Feedback.tap(self)
-    }
-
-    func setReminders(_ on: Bool) {
-        guard on else {
-            Core.set(.reminders, 0)
-            Reminders.cancel()
-            syncSettings()
-            return
-        }
-        Reminders.request { [weak self] granted in
-            Core.set(.reminders, granted ? 1 : 0)
-            if granted { Reminders.schedule() }
-            self?.syncSettings()
-        }
     }
 
     func showToast(_ text: String) {

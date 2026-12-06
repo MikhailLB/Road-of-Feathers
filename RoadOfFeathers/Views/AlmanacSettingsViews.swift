@@ -138,9 +138,7 @@ struct SettingsView: View {
                             WoodPanel(padding: 16 * s) {
                                 VStack(spacing: 12 * s) {
                                     toggle(app.t(TX.sound), "speaker.wave.2.fill", app.soundOn, s) { app.toggleSound() }
-                                    toggle(app.t(TX.haptics), "iphone.radiowaves.left.and.right", app.hapticsOn, s) { app.toggleHaptics() }
-                                    toggle(app.t(TX.reminders), "bell.fill", app.remindersOn, s) { app.setReminders(!app.remindersOn) }
-                                }
+                                    toggle(app.t(TX.haptics), "iphone.radiowaves.left.and.right", app.hapticsOn, s) { app.toggleHaptics() }                                }
                             }
                             WoodPanel(padding: 10 * s) {
                                 VStack(spacing: 0) {

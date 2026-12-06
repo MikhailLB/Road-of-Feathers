@@ -15,7 +15,6 @@ const HINTS_LATE: u8 = 1;
 const STREAK_CAP: u32 = 10;
 const HINT_PENALTY_PERCENT: u32 = 30;
 const DAILY_STREAK_SCORE: u32 = 100;
-const REMINDER_HOUR: i64 = 19;
 const QUOTE_FIRST: u32 = 150;
 const QUOTE_COUNT: u32 = 8;
 const LEVEL_SEED_BASE: u64 = 0xF00D_0000;
@@ -434,7 +433,7 @@ pub extern "C" fn rof_init(blob: *const c_char) -> i32 {
     };
     with_core(|core| {
         core.session = None;
-        if text.is_empty() {
+        if text.is_empty() || !Progress::is_current_format(&text) {
             core.progress = Progress::fresh();
             return 0;
         }
@@ -482,9 +481,8 @@ pub extern "C" fn rof_const(id: u32) -> i64 {
         2 => TOTAL_LEVELS as i64,
         3 => CURRENT_MIN_BIRTH_YEAR as i64,
         4 => MIN_LEGAL_AGE as i64,
-        5 => REMINDER_HOUR,
-        6 => LEVELS_PER_CHAPTER as i64,
-        7 => CHAPTER_COUNT as i64,
+        5 => LEVELS_PER_CHAPTER as i64,
+        6 => CHAPTER_COUNT as i64,
         _ => 0,
     }
 }
@@ -500,7 +498,7 @@ pub extern "C" fn rof_geometry(axis: u32, index: u32) -> f64 {
     }
 }
 
-/// Settings: 1 language, 2 sound, 3 haptics, 4 reminders, 5 notification prompt shown, 6 equipped cellar item.
+/// Settings: 1 language, 2 sound, 3 haptics, 4 equipped cellar item.
 #[no_mangle]
 pub extern "C" fn rof_get(key: u32) -> i32 {
     with_core(|c| {
@@ -509,9 +507,7 @@ pub extern "C" fn rof_get(key: u32) -> i32 {
             1 => p.lang as i32,
             2 => p.sound as i32,
             3 => p.haptics as i32,
-            4 => p.reminders as i32,
-            5 => p.notif_prompted as i32,
-            6 => p.equipped as i32,
+            4 => p.equipped as i32,
             _ => 0,
         }
     })
@@ -525,9 +521,7 @@ pub extern "C" fn rof_set(key: u32, value: i32) -> i32 {
             1 => p.lang = value.clamp(0, 3) as u8,
             2 => p.sound = value != 0,
             3 => p.haptics = value != 0,
-            4 => p.reminders = value != 0,
-            5 => p.notif_prompted = value != 0,
-            6 => {
+            4 => {
                 let i = value.clamp(0, CELLAR_SIZE as i32 - 1) as usize;
                 if !p.cellar_unlocked(i) {
                     return 0;
@@ -570,7 +564,6 @@ pub extern "C" fn rof_reset_progress() {
         c.progress = Progress::fresh();
         c.progress.lang = lang;
         c.progress.birth_year = birth;
-        c.progress.notif_prompted = true;
         c.session = None;
         c.save_ok = true;
         c.session_ok = true;

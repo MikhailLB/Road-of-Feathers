@@ -242,36 +242,6 @@ fn localized_entries() -> Vec<LocEntry> {
             pt: "ANO DE NASCIMENTO",
         },
 
-        // Notifications Prompt (30..36)
-        LocEntry {
-            id: 30,
-            en: "DAILY TRAIL REMINDERS",
-            es: "AVISOS DE RUTA DIARIA",
-            fr: "RAPPELS DE PISTE DU JOUR",
-            pt: "LEMBRETES DA TRILHA DIÁRIA",
-        },
-        LocEntry {
-            id: 31,
-            en: "Get notified when a fresh 5x5 Daily Barrel Trail drops and when your Tavern Cellar unlocks a new vintage cigar or aged whiskey.",
-            es: "Recibe avisos cuando llegue una nueva Ruta Diaria 5x5 y cuando tu Bodega desbloquee un nuevo puro añejo o whisky artesanal.",
-            fr: "Recevez une alerte à chaque nouvelle Piste du Jour 5x5 et lorsque votre Cave débloque un nouveau cigare ou whisky vieilli.",
-            pt: "Receba avisos quando surgir uma nova Trilha Diária 5x5 e quando sua Adega liberar um novo charuto ou uísque envelhecido.",
-        },
-        LocEntry {
-            id: 32,
-            en: "ALLOW NOTIFICATIONS",
-            es: "PERMITIR NOTIFICACIONES",
-            fr: "AUTORISER LES NOTIFICATIONS",
-            pt: "PERMITIR NOTIFICAÇÕES",
-        },
-        LocEntry {
-            id: 33,
-            en: "NOT NOW",
-            es: "AHORA NO",
-            fr: "PLUS TARD",
-            pt: "AGORA NÃO",
-        },
-
         // HUD & Gameplay (40..79)
         LocEntry {
             id: 40,
@@ -782,13 +752,6 @@ fn localized_entries() -> Vec<LocEntry> {
             pt: "RESPOSTA TÁTIL",
         },
         LocEntry {
-            id: 123,
-            en: "DAILY REMINDERS",
-            es: "RECORDATORIOS DIARIOS",
-            fr: "RAPPELS QUOTIDIENS",
-            pt: "LEMBRETES DIÁRIOS",
-        },
-        LocEntry {
             id: 124,
             en: "PRIVACY POLICY",
             es: "POLÍTICA DE PRIVACIDAD",
@@ -1053,7 +1016,6 @@ fn localized_entries() -> Vec<LocEntry> {
         LocEntry { id: 322, en: "Feather", es: "Pluma", fr: "Plume", pt: "Pena" },
         LocEntry { id: 323, en: "Collect every feather. Each tile can be visited only once — the route may never cross itself.", es: "Recoge todas las plumas. Cada casilla se visita una sola vez: la ruta nunca se cruza.", fr: "Ramassez toutes les plumes. Chaque case ne se visite qu'une fois — la route ne se croise jamais.", pt: "Colete todas as penas. Cada casa só pode ser visitada uma vez — a rota nunca se cruza." },
         LocEntry { id: 325, en: "Come back tomorrow for a fresh trail.", es: "Vuelve mañana para una nueva ruta.", fr: "Revenez demain pour une nouvelle piste.", pt: "Volte amanhã para uma nova trilha." },
-        LocEntry { id: 326, en: "A fresh Daily Distillery Trail is waiting in the barn.", es: "Una nueva Ruta Diaria de Destilería te espera en el granero.", fr: "Une nouvelle Piste de la Distillerie vous attend à la grange.", pt: "Uma nova Trilha Diária da Destilaria espera no celeiro." },
         LocEntry { id: 328, en: "Tiles must be adjacent to the end of your route.", es: "Las casillas deben ser vecinas al final de tu ruta.", fr: "Les cases doivent toucher la fin de votre route.", pt: "As casas devem ser vizinhas ao fim da rota." },
         LocEntry { id: 329, en: "No hints left for this level.", es: "No quedan pistas para este nivel.", fr: "Plus d'indices pour ce niveau.", pt: "Sem dicas restantes neste nível." },
         LocEntry { id: 330, en: "HOW TO PLAY", es: "CÓMO JUGAR", fr: "COMMENT JOUER", pt: "COMO JOGAR" },

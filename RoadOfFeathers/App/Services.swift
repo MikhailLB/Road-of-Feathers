@@ -1,6 +1,5 @@
 import AudioToolbox
 import UIKit
-import UserNotifications
 
 enum Feedback {
     private static let impact = UIImpactFeedbackGenerator(style: .light)
@@ -24,32 +23,5 @@ enum Feedback {
     static func success(_ app: AppState) {
         if app.soundOn { AudioServicesPlaySystemSound(1025) }
         if app.hapticsOn { notify.notificationOccurred(.success) }
-    }
-}
-
-enum Reminders {
-    private static let id = "rof.daily.trail"
-    private static var center: UNUserNotificationCenter { .current() }
-
-    static func request(_ completion: @escaping (Bool) -> Void) {
-        center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-            DispatchQueue.main.async { completion(granted) }
-        }
-    }
-
-    static func schedule() {
-        let content = UNMutableNotificationContent()
-        content.title = Core.text(TX.appName)
-        content.body = Core.text(326)
-        content.sound = .default
-        var time = DateComponents()
-        time.hour = Core.constant(.reminderHour)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: true)
-        center.removePendingNotificationRequests(withIdentifiers: [id])
-        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
-    }
-
-    static func cancel() {
-        center.removePendingNotificationRequests(withIdentifiers: [id])
     }
 }
