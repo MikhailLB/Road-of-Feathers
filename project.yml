@@ -41,3 +41,12 @@ targets:
       configs:
         Debug:
           SWIFT_OPTIMIZATION_LEVEL: -Onone
+schemes:
+  RoadOfFeathers:
+    build:
+      targets:
+        RoadOfFeathers: all
+    run:
+      config: Debug
+    archive:
+      config: Release
